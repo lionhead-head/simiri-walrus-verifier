@@ -1,6 +1,6 @@
 # Public memory record verifier
 
-Standalone Node24 CLI; no install or third-party dependencies. Copy this folder and run:
+Standalone Node 24 CLI; no install or third-party dependencies. Copy this folder and run:
 
 ```sh
 node --max-old-space-size=512 verify.mjs owner-approved-public-witness.json
@@ -9,9 +9,9 @@ node --max-old-space-size=512 --test --test-concurrency=1 verify.test.mjs
 ```
 
 The first output line is **PASS** or **FAIL**, followed by fixed per-check results.
-Exit0 requires every check to pass; exit1 means verification failed; exit2 means
+Exit 0 requires every check to pass; exit 1 means verification failed; exit 2 means
 usage or input-file failure. A network failure is a FAIL, not evidence of tampering.
-The default age limit is24hours. The report includes the transaction time and root
+The default age limit is 24 hours. The report includes the transaction time and root
 version only after the freshness check passes. It prints no owner reference,
 catalogue, ciphertext or server error body.
 
@@ -29,7 +29,7 @@ though they do not include record contents. The owner must review that disclosur
 No fact text, amounts, plaintext records, credentials, encryption keys or
 decryption material belongs in this input. Unknown fields are rejected.
 
-Only a strict JSON file is accepted (at most16MiB):
+Only a strict JSON file is accepted (at most 16 MiB):
 
 ```text
 {
@@ -62,7 +62,7 @@ Only a strict JSON file is accepted (at most16MiB):
 This is a schema illustration, not runnable JSON or live evidence. The exact V1/V2
 preimages match `financial-memory-owner-root-core.ts` at8adca4e2a. V1 uses one full
 checkpoint, including its original record certification fields. V2 uses the latest
-full checkpoint and every following delta, in order (at most17segments and10,000
+full checkpoint and every following delta, in order (at most 17 segments and 10,000
 references total). V2 stored references contain no record certification object.
 The selected record is identified by its opaque ID, owner, blob/patch locator and
 hash. A receipt without this witness **fails record inclusion**; copying a real
@@ -79,7 +79,7 @@ root's certification onto another record cannot produce PASS.
   domain-separated SHA256/canonical JSON algorithms. References and chain order,
   owner binding, record counts, selected membership and ciphertext hash must match.
 - The selected ciphertext and encrypted head manifest are downloaded and hashed.
-  Plain blobs and version1 BCS quilt patches use their respective aggregator paths.
+  Plain blobs and version 1 BCS quilt patches use their respective aggregator paths.
 - The latest root must be readable, have exactly the certified version, commitment,
   object version and transaction, and still match its bindings. An old, future,
   superseded, retired or unreadable root fails. Latest is queried after blob reads.
@@ -91,8 +91,8 @@ Only these fixed public endpoints are used, without authentication or redirects:
 
 No endpoint/package overrides, keys, decryption, database, Simiri server, SDK or
 environment loader is present. Reads have byte/page/time limits; a limit is FAIL.
-The default request timeout is10seconds and the network verification is bounded
-at60seconds. No retries or provider writes occur.
+The default request timeout is 10 seconds and the network verification is bounded
+at 60 seconds. No retries or provider writes occur.
 
 PASS proves the specified ciphertext reference is committed by the specified
 current root **as observed through the public RPC**. It does not independently
@@ -104,14 +104,14 @@ and ciphertext remain public; there is no deletion or mainnet operation.
 
 All shipped tests use synthetic fixtures. No live record or grant-row acceptance
 is implied by their PASS. Existing repository Vitest discovery excludes `tools/`;
-run the explicit whole-file Node command above in CI (CI=true, one512MiB process,
-120second external cap). No existing CI configuration is modified in this task.
+run the explicit whole-file Node command above in CI (CI=true, one 512 MiB process,
+120-second external cap). No existing CI configuration is modified in this task.
 
 Post-Walrus follow-up: selective inclusion proofs (for example a publisher Merkle
 commitment) so one record can be verified without exposing the catalogue. This
 requires a separate reviewed publisher/protocol change.
 
-Official references checked4Nov2026: [Sui GraphQL RPC](https://docs.sui.io/develop/accessing-data/graphql/graphql-rpc),
+Official references checked 4 Nov 2026: [Sui GraphQL RPC](https://docs.sui.io/develop/accessing-data/graphql/graphql-rpc),
 [Walrus blob reads](https://docs.wal.app/docs/http-api/reading-blobs),
 [Walrus quilt HTTP APIs](https://docs.wal.app/docs/http-api/quilt-http-apis).
 
