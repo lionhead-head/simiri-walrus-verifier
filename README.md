@@ -103,13 +103,8 @@ permissions. It does not follow successors automatically. Historic testnet roots
 and ciphertext remain public; there is no deletion or mainnet operation.
 
 All shipped tests use synthetic fixtures. No live record or grant-row acceptance
-is implied by their PASS. Existing repository Vitest discovery excludes `tools/`;
-run the explicit whole-file Node command above in CI (CI=true, one 512 MiB process,
-120-second external cap). No existing CI configuration is modified in this task.
-
-Post-Walrus follow-up: selective inclusion proofs (for example a publisher Merkle
-commitment) so one record can be verified without exposing the catalogue. This
-requires a separate reviewed publisher/protocol change.
+is implied by their PASS. In CI, run the whole-file Node test command above
+(one 512 MiB process, 120-second cap).
 
 Official references checked 4 Nov 2026: [Sui GraphQL RPC](https://docs.sui.io/develop/accessing-data/graphql/graphql-rpc),
 [Walrus blob reads](https://docs.wal.app/docs/http-api/reading-blobs),
@@ -117,4 +112,4 @@ Official references checked 4 Nov 2026: [Sui GraphQL RPC](https://docs.sui.io/de
 
 ## Package documentation
 
-[Custody and recovery](CUSTODY.md) · [Public testnet identifiers](TESTNET_IDS.json) · [MIT licence](LICENSE)
+[Public testnet identifiers](TESTNET_IDS.json) · [MIT licence](LICENSE)
